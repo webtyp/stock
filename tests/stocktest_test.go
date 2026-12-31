@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package stock_test
 
 import (
@@ -145,11 +143,7 @@ func (m *memLedger) Lots(product, location string) ([]stock.Lot, error) {
 }
 
 func (m *memLedger) Entries(product string) ([]stocktest.Entry, error) {
-	var res []stocktest.Entry
-	for _, e := range m.entries {
-		res = append(res, e) // Since it doesn't store product in Entry right now, but tests assume single product
-	}
-	return res, nil
+	return append([]stocktest.Entry(nil), m.entries...), nil // an Entry names no product: each test uses a single one
 }
 
 func TestStocktest(t *testing.T) {
